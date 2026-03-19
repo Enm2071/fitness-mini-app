@@ -1,0 +1,23 @@
+{
+  "name": "fitness-mini-app",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm:dev -w apps/api\" \"npm:dev -w apps/web\"",
+    "build": "npm run build -w apps/api && npm run build -w apps/web && npm run build -w packages/shared",
+    "test": "npm run test -w apps/api",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:migrate": "npm run db:migrate -w apps/api",
+    "db:seed": "npm run db:seed -w apps/api"
+  },
+  "dependencies": {
+    "react-router-dom": "^7.13.1"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

@@ -1,0 +1,22 @@
+flowchart LR
+  subgraph LocalDevelopment[Local Development]
+    UI[React + Vite UI\napps/web]
+    API[Express + TypeScript API\napps/api]
+    DB[(PostgreSQL\nDocker Compose)]
+    UI -->|HTTP JSON| API
+    API -->|Prisma| DB
+  end
+
+  subgraph AwsTarget[AWS Target Deployment Shape]
+    CF[CloudFront]
+    S3[S3 Static Site]
+    ECS[ECS Fargate API\nor Lambda + API Gateway]
+    RDS[(RDS PostgreSQL)]
+    CF --> S3
+    CF --> ECS
+    ECS --> RDS
+  end
+
+  UI -. deploy to .-> S3
+  API -. deploy to .-> ECS
+  DB -. managed equivalent .-> RDS
